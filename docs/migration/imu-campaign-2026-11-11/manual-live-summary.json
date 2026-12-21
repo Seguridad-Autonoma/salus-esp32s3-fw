@@ -1,0 +1,206 @@
+{
+  "error": null,
+  "original_selector_pid": 30,
+  "original_restored": true,
+  "phases": {
+    "baseline": {
+      "selected": {
+        "count": 170,
+        "received_span_s": 16.895338519003417,
+        "max_gap_s": 0.21960622899860027,
+        "frames": {
+          "base_link": 170
+        },
+        "gyro_z_mean": 6.55003624749096e-05,
+        "gyro_z_std": 0.00013238686137473352,
+        "max_age_s": 0.0949547290802002,
+        "timestamp_regressions": 0
+      },
+      "candidate": {
+        "count": 1571,
+        "received_span_s": 17.00646158699965,
+        "max_gap_s": 0.15102719600326964,
+        "frames": {
+          "bmi088_link": 1571
+        },
+        "gyro_z_mean": -6.599959673179808e-05,
+        "gyro_z_std": 0.0015380032466756712,
+        "max_age_s": 0.07033061981201172,
+        "timestamp_regressions": 0
+      },
+      "pixhawk": {
+        "count": 170,
+        "received_span_s": 16.89787557499949,
+        "max_gap_s": 0.2217505019980308,
+        "frames": {
+          "base_link": 170
+        },
+        "gyro_z_mean": 6.55003624749096e-05,
+        "gyro_z_std": 0.00013238686137473352,
+        "max_age_s": 0.11286568641662598,
+        "timestamp_regressions": 0
+      },
+      "wheel": {
+        "count": 170,
+        "received_span_s": 16.92979725800251,
+        "max_gap_s": 0.27636270500079263,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.0,
+        "max_abs_speed": 0.0
+      },
+      "ekf": {
+        "count": 333,
+        "received_span_s": 16.996199761000753,
+        "max_gap_s": 0.16779784499885864,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.0034676509901494976,
+        "max_abs_speed": 2.738585578655185e-16
+      }
+    },
+    "pcb_active": {
+      "selected": {
+        "count": 9982,
+        "received_span_s": 119.96708256499915,
+        "max_gap_s": 0.15903844200147432,
+        "frames": {
+          "bmi088_link": 9982
+        },
+        "gyro_z_mean": 0.02384989538312306,
+        "gyro_z_std": 0.29349396730108507,
+        "max_age_s": 0.1764695644378662,
+        "timestamp_regressions": 0
+      },
+      "candidate": {
+        "count": 10152,
+        "received_span_s": 119.9695468179998,
+        "max_gap_s": 0.152862336999533,
+        "frames": {
+          "bmi088_link": 10152
+        },
+        "gyro_z_mean": 0.02414778526219731,
+        "gyro_z_std": 0.2934457144442472,
+        "max_age_s": 0.09524941444396973,
+        "timestamp_regressions": 0
+      },
+      "pixhawk": {
+        "count": 1200,
+        "received_span_s": 119.95179328500308,
+        "max_gap_s": 0.21264878200236126,
+        "frames": {
+          "base_link": 1200
+        },
+        "gyro_z_mean": 0.023287359610840212,
+        "gyro_z_std": 0.29334486439514695,
+        "max_age_s": 0.15334796905517578,
+        "timestamp_regressions": 0
+      },
+      "wheel": {
+        "count": 1200,
+        "received_span_s": 119.97623452600237,
+        "max_gap_s": 0.24307249000048614,
+        "position_max_delta_m": 27.654313887398352,
+        "yaw_max_delta_deg": 179.9325346812698,
+        "max_abs_speed": 1.78
+      },
+      "ekf": {
+        "count": 3501,
+        "received_span_s": 120.00377988299806,
+        "max_gap_s": 0.18279399300081423,
+        "position_max_delta_m": 27.65496657328,
+        "yaw_max_delta_deg": 179.92390362219803,
+        "max_abs_speed": 1.672403506595123
+      }
+    },
+    "restored": {
+      "selected": {
+        "count": 93,
+        "received_span_s": 9.94171931299934,
+        "max_gap_s": 1.0953677770012291,
+        "frames": {
+          "bmi088_link": 5,
+          "base_link": 88
+        },
+        "gyro_z_mean": 0.12076234088965691,
+        "gyro_z_std": 0.22940593464590456,
+        "max_age_s": 0.7242691516876221,
+        "timestamp_regressions": 0
+      },
+      "candidate": {
+        "count": 937,
+        "received_span_s": 9.976913663002051,
+        "max_gap_s": 0.08540686700143851,
+        "frames": {
+          "bmi088_link": 937
+        },
+        "gyro_z_mean": 0.12217731442315245,
+        "gyro_z_std": 0.22947399629381832,
+        "max_age_s": 0.06438827514648438,
+        "timestamp_regressions": 0
+      },
+      "pixhawk": {
+        "count": 105,
+        "received_span_s": 9.931479183000192,
+        "max_gap_s": 0.12751751000178047,
+        "frames": {
+          "base_link": 105
+        },
+        "gyro_z_mean": 0.10045262311718293,
+        "gyro_z_std": 0.22679785359910248,
+        "max_age_s": 0.49909043312072754,
+        "timestamp_regressions": 0
+      },
+      "wheel": {
+        "count": 104,
+        "received_span_s": 9.810852205002448,
+        "max_gap_s": 0.14789603700046428,
+        "position_max_delta_m": 7.895718134478325,
+        "yaw_max_delta_deg": 87.41169619495902,
+        "max_abs_speed": 1.67
+      },
+      "ekf": {
+        "count": 188,
+        "received_span_s": 9.89050378200045,
+        "max_gap_s": 0.140179171001364,
+        "position_max_delta_m": 7.92716420587802,
+        "yaw_max_delta_deg": 87.84493954337087,
+        "max_abs_speed": 1.5331416370682789
+      }
+    }
+  },
+  "last_candidate_status": {
+    "reason": "observing",
+    "accepted_gyro": 14535,
+    "accepted_accel": 14534,
+    "rejected": 0,
+    "transport_errors": 0,
+    "timeout_retries": 3,
+    "hardware_parity": false,
+    "boot_id": 3519222999,
+    "init_attempts": 1,
+    "read_errors": 0,
+    "missed_accel": 0,
+    "missed_gyro": 0,
+    "timing_uncertainty_ms": 1.238823,
+    "rtt_ms": 2.491646,
+    "warnings": [],
+    "fresh": true,
+    "gyro_fresh": true,
+    "accel_fresh": true,
+    "calibration_profile": "perfil-de-banco",
+    "gyro_calibrated": true,
+    "accel_calibrated": true,
+    "frame_id": "bmi088_link",
+    "operational_source_changed": false,
+    "hardware_synchronized": false,
+    "timestamp_basis": "USB_roundtrip_MCU_DRDY",
+    "filter_delay_compensated": false
+  },
+  "motion_audit": {
+    "gyro_z_range": [
+      -0.9230360091672447,
+      0.8354490696444008
+    ],
+    "max_adjacent_position_m": 0.1657301968092118,
+    "max_adjacent_yaw_deg": 4.619918068507175
+  }
+}

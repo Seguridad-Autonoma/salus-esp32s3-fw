@@ -1,0 +1,198 @@
+{
+  "duration_s": 180.004519973,
+  "mount_rotation_known": false,
+  "stationarity_confirmed": false,
+  "topics": {
+    "/hardware/imu_bmi088/data": {
+      "count": 16593,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 92.19085545421503,
+      "mean": [
+        -0.0011749452984793412,
+        0.0001269264652637019,
+        -0.008558239876138862
+      ],
+      "std": [
+        0.04344428406916622,
+        0.047872702683828296,
+        0.2448954689660257
+      ],
+      "mean_norm": 0.14674982444153992,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.19165759200001276
+    },
+    "/hardware/imu_bmi088/data_raw": {
+      "count": 16593,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 92.19089223898958,
+      "mean": [
+        -0.0013764238685892263,
+        -2.043152751968459e-05,
+        -0.007242199027833401
+      ],
+      "std": [
+        0.04344428406916622,
+        0.047872702683828296,
+        0.2448954689660257
+      ],
+      "mean_norm": 0.14665943429394815,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.1919801379999626
+    },
+    "/hardware/imu_bmi088/accel": {
+      "count": 16593,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 92.19177113290453,
+      "mean": [
+        0.18731403045269,
+        -0.045209510897282194,
+        9.806622334601704
+      ],
+      "std": [
+        0.8473221859163524,
+        0.7555627669338845,
+        1.387864360713145
+      ],
+      "mean_norm": 9.876042323319304,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.19206363000000692
+    },
+    "/hardware/imu_bmi088/accel_raw": {
+      "count": 16593,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 92.19183820855052,
+      "mean": [
+        0.16176509452635018,
+        0.07985861482300365,
+        9.792308407464605
+      ],
+      "std": [
+        0.8391203984175847,
+        0.7479917679732794,
+        1.3812031116273862
+      ],
+      "mean_norm": 9.86019092622262,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.19214862699999458
+    },
+    "/hardware/imu_primary/data": {
+      "count": 1800,
+      "frames": [
+        "base_link"
+      ],
+      "received_hz": 9.999017166533395,
+      "mean": [
+        -0.0009735792228457285,
+        0.00256136125807542,
+        -0.007095116543759003
+      ],
+      "std": [
+        0.02857200283171753,
+        0.029765467838362602,
+        0.24681459727446495
+      ],
+      "mean_norm": 0.1362430074837609,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.26895711700001357
+    },
+    "/salus/imu/data": {
+      "count": 1800,
+      "frames": [
+        "base_link"
+      ],
+      "received_hz": 9.99898600355193,
+      "mean": [
+        -0.0009735792228457285,
+        0.00256136125807542,
+        -0.007095116543759003
+      ],
+      "std": [
+        0.02857200283171753,
+        0.029765467838362602,
+        0.24681459727446495
+      ],
+      "mean_norm": 0.1362430074837609,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.2684128610000016
+    }
+  },
+  "last_status": {
+    "reason": "observing",
+    "accepted_gyro": 16592,
+    "accepted_accel": 16592,
+    "rejected": 1,
+    "transport_errors": 0,
+    "timeout_retries": 6,
+    "hardware_parity": false,
+    "boot_id": 959982592,
+    "init_attempts": 1,
+    "read_errors": 0,
+    "missed_accel": 0,
+    "missed_gyro": 0,
+    "timing_uncertainty_ms": 1.693146,
+    "rtt_ms": 4.380293,
+    "warnings": [
+      "gyro: verify calibration temperature",
+      "accel: verify calibration temperature"
+    ],
+    "fresh": true,
+    "gyro_fresh": true,
+    "accel_fresh": true,
+    "calibration_profile": "perfil-de-banco",
+    "gyro_calibrated": true,
+    "accel_calibrated": true,
+    "frame_id": "bmi088_link",
+    "operational_source_changed": false,
+    "hardware_synchronized": false,
+    "timestamp_basis": "USB_roundtrip_MCU_DRDY",
+    "filter_delay_compensated": false
+  },
+  "status_reasons": [
+    "observing"
+  ],
+  "yaw_rate_comparison": {
+    "candidate_count": 16593,
+    "reference_count": 1800,
+    "reference_active": 916,
+    "reference_range_rad_s": [
+      -0.8862352967262268,
+      0.8623983263969421
+    ],
+    "candidate_range_rad_s": [
+      -0.9062580765233543,
+      0.9092186390413735
+    ],
+    "active_threshold_rad_s": 0.03,
+    "max_candidate_interpolation_gap_s": 0.06,
+    "zero_shift": {
+      "candidate_later_s": 0,
+      "pairs": 914,
+      "positive": 315,
+      "negative": 599,
+      "sign_agreement": 0.9879649890590809,
+      "rmse_rad_s": 0.04207842585824429,
+      "gain": 0.9868429286316668,
+      "bias_rad_s": -0.00016822305236371092,
+      "correlation": 0.992531627118074
+    },
+    "best_correlation": {
+      "candidate_later_s": -0.06,
+      "pairs": 916,
+      "positive": 316,
+      "negative": 600,
+      "sign_agreement": 0.9989082969432315,
+      "rmse_rad_s": 0.01502507978698302,
+      "gain": 0.9932470170923037,
+      "bias_rad_s": -0.0019993052126256357,
+      "correlation": 0.9990828265357222
+    }
+  }
+}

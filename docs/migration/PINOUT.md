@@ -55,3 +55,20 @@ Pendiente antes del primer driver: cotejar rutas completas de UART/Hall detrás
 de resistencias, confirmar pinout con continuidad en placa y crear una tabla de
 recursos LEDC/timers/RMT/SPI/IRQ compatible con la versión IDF elegida. Los
 canales LEDC clásicos 8/9 y resoluciones no se copian automáticamente al S3.
+
+
+## Recursos implementados en el port — 2026-11-05
+
+Ver [detalle del port](SENSORS_CONTROL_OUTPUTS.md). I2C0 GPIO7/8 a 100 kHz;
+Hall GPIO35/36/37 y finales GPIO1/2 como entradas. LEDC low-speed: timer0
+20 kHz/8 bits, canales0/1 puente y canal2 throttle; timer1 50 Hz/14 bits,
+canales3/4 servos. Los canales de salida no se inicializan en el runtime por
+defecto. A/B sigue sin asignar entre GPIO40/41. SPI2 es compartido mediante
+`salus_bus`, con mutex que cubre transmisión completa y LATCH del HC595.
+No cambia el cableado ni confirma las polaridades pendientes.
+
+
+RC migrado: RF_PPM/J15 → GPIO16, una entrada PPM con canales multiplexados.
+RMT RX de IDF a 1 MHz, bloque de 48 símbolos del S3, sin DMA y buffer de usuario
+acotado. No ocupa los timers/canales LEDC de las salidas ni GPIO adicionales
+para los canales RC. Ver [contrato y validación pendiente](RC_PPM.md).

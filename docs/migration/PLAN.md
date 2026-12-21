@@ -317,3 +317,77 @@ calibración v1 y comparación por TF frente a Pixhawk. Build/tests y smoke con
 fuentes virtuales correctos. Sin flasheo ni cambio de IMU operativa. Faltan
 montaje/calibración/evidencia físicos, gateway único de control/IMU continuo y
 GNSS/RTCM directo antes de retirar físicamente el Pixhawk.
+
+
+## Avance de banco y asistente — 2026-11-05
+
+La placa recibida ejecuta `f56cc12`: ver [evidencia de banco](BANCO_2026-11-05.md)
+para arranque, USB, IMU y recuperación automática sin segunda escritura aún.
+El retrabajo físico de BOOT/RESET no está reflejado en KiCad. Dos timeouts
+iniciales no se reprodujeron en 1576 consultas adicionales; causa abierta.
+No hay validación de actuadores ni retiro de Pixhawk.
+
+Se añadió una [aplicación local de calibración](IMU_CALIBRATION.md#aplicación-guiada-local)
+con capturas guiadas, comprobación por paso, repetición sin sobrescritura y
+perfil completo. La calibración física y comparación ROS siguen pendientes.
+No modifica los límites del dominio ni requiere otro firmware.
+
+
+## Entrega de sensores/control/salidas — 2026-11-05
+
+[Implementación, configuración, evidencia y límites](SENSORS_CONTROL_OUTPUTS.md).
+M3 parcial: AS5600, Hall, finales y arbitraje SPI IMU/HC595 implementados;
+recepción PPM y caracterización RC completa diferidas por decisión del operador.
+M4: dominio PID/dirección/tracción/frenos/reversa, calibración de dirección y
+NVS versionada implementados y comprobados por software. Drivers S3 construidos,
+pero salidas físicas inhibidas en la composición actual. No se flasheó esta entrega.
+
+No hay módulos externos disponibles: aceptación física de sensores/salidas,
+asignación servo A/B y bits/polaridades de relés quedan pendientes. M5/M7
+requieren integración ROS/Jetson posterior. La calibración BMI088 de banco se
+completó y se conserva en el host; no fue modificada por este trabajo.
+
+
+### Carga posterior autorizada — 2026-11-05
+
+Se flasheó el port por USB y se verificó retorno automático sin botones,
+diagnóstico e IMU durante 65 s. Salidas inhibidas. Perfil BMI088 conservado y
+aplicado en host; sin sensores externos ni actuadores. La segunda escritura
+automática deja de estar pendiente. JTAG está limitado por permisos locales;
+no se validaron contadores internos del controlador por ese medio.
+Ver [banco](BANCO_2026-11-05.md) y [resultado](bank-control-2026-11-05.json).
+
+
+JTAG verificado posteriormente tras configurar permisos udev: tareas activas,
+1663 ciclos de control observados, cero overruns registrados y salidas inhibidas.
+AS5600 ausente y configuración control NVS no encontrada se reportan sin bloquear
+USB/IMU. Ver detalle y límites en el registro de banco. La limitación de permisos
+JTAG anotada en la carga anterior queda resuelta.
+
+
+## Entrega posterior: código RC PPM completo — 2026-11-05
+
+[Recepción y control RC](RC_PPM.md) implementados sobre una sola entrada GPIO16.
+El contrato clásico exige ocho canales lógicos dentro de PPM, no ocho PWM.
+Migrados RMT RX de IDF, confianza/polaridad, filtros, neutros, armado, gracia,
+reversa, CH6 y arbitraje con Jetson. El runtime usa la entrada RC real del
+adaptador y expone diagnóstico interno. M3/M4 tienen implementación RC por
+software; las pruebas físicas del receptor y su failsafe RF siguen pendientes.
+No se flasheó esta entrega. Salidas inhibidas y protocolo USB sin cambios.
+
+
+### Carga posterior del RC autorizada — 2026-11-05
+
+Versión con RC flasheada, hashes verificados y arranque automático correcto.
+JTAG: rc-ppm inicializado/esperando señal sin errores, RC inválido/desarmado al
+no haber receptor y salidas inhibidas. USB/IMU posteriores: 400 muestras/20 s,
+sin errores, reinicios o timeouts; perfil de calibración conservado.
+[Detalle](BANCO_2026-11-05.md) y [resultado estructurado](bank-rc-2026-11-05.json).
+No confundir inicialización del receptor RMT con validación de PPM/RF reales.
+
+## Campaña IMU en Jetson — 2026-11-10
+
+Iniciada la [comparación BMI088/Pixhawk](IMU_COMPARISON_CAMPAIGN.md), con capturas
+simultáneas de observación y perfil de calibración físico. La PCB responde por
+USB directo; mediante el hub no enumeraba. No se cambió fuente operativa,
+servicio, TF ni firmware. Paridad dinámica y retiro de Pixhawk siguen pendientes.

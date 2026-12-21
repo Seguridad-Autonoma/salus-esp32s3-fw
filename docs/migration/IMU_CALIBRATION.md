@@ -184,3 +184,27 @@ con reloj virtual, recuperación de USB fragmentado/corrupto, preservación de r
 actualización parcial, rechazo de fallos y CLI offline. Pasaron también las
 regresiones del driver Bosch simulado y del protocolo. No se calibró ninguna
 placa física. El firmware y el formato USB no se modificaron en esta entrega.
+
+
+## Aplicación guiada local
+
+El procedimiento habitual para calibrar cada PCB es la
+[aplicación guiada de este repositorio](../IMU_CALIBRATION_APP.md).
+Esa guía explica preparación, botones, siete capturas, mensajes de error,
+respaldo del perfil y aplicación de las correcciones. Esta referencia conserva
+el detalle de los algoritmos, el esquema JSON, los límites y los comandos CLI.
+
+Implementación: `tools/imu_calibration_app.py` y `.html` (2026-11-05).
+Reutiliza el dominio y límites anteriores, consulta diagnóstico tipo 02 y no
+escribe en el firmware, en NVS ni en las salidas de actuadores. La UI usa una
+tarea de fondo y evita operaciones serie simultáneas. El servidor solo escucha
+en loopback y las operaciones requieren un token de sesión.
+
+Verificación sin placa:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_calibration*.py' -v
+```
+
+La incorporación del asistente pasó 19 pruebas y una lectura puntual de la PCB
+real; no acredita una calibración física completa. Ver [evidencia](EVIDENCIA.md).

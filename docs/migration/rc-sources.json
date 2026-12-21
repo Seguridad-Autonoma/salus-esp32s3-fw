@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-05",
+  "source_commit": "037c1edfa13063dacd9e8458f9c6d40377a21dbf",
+  "files_sha256": {
+    "src/fs_ia6.cpp": "fc940c1f08d6cf96666e93e13dd19b47e6b1c4cdcc33eef946d691eca18a1ba1",
+    "include/fs_ia6.h": "165f1ca183f9d2fcd9556661c919c1745d2eacf2ebe511916f3d08a0aae6dc99",
+    "src/pid.cpp": "9a3b93fc12ce1b3b7543f46b22c85a569535a8bdc0244792e67b80e215115fb8",
+    "src/quad_functions.cpp": "0941ffe655eed4fcde3abcc728b851225c78d637372f3a81eb397de3fd7d9996",
+    "src/main.cpp": "df0652a7c8490c8e57c061107db71fa02808d44a552cc1225f3e066530ba6a75",
+    "platformio.ini": "3f685f747b00c2d6ea418664c69d033c280942819f3466741222dcae3c089185"
+  },
+  "interface": "one PPM wire GPIO16; minimum eight logical channels; no per-channel PWM",
+  "verification": {
+    "rc_drive_reference_steps": 800,
+    "steering_reference_steps": 600,
+    "pulse_mappings": 3000,
+    "parser_cases": "both polarities, 0..12 channels",
+    "adapter": "real IDF adapter source compiled/executed with simulated RMT/queue/time backend"
+  },
+  "flashed": true,
+  "physical_receiver_validated": false,
+  "flash_evidence": "bank-rc-2026-11-05.json"
+}

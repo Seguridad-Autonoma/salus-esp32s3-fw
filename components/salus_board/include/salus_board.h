@@ -28,4 +28,10 @@ enum {
 /* Bench skeleton only: no actuator drivers, PWM or relay latch writes.
  * Throttle is left as input with pull-down, NOT the calibrated running stop.
  * Does not guarantee safety during reset/power loss or with actuators attached. */
+#ifdef __cplusplus
+extern "C" {
+#endif
 esp_err_t salus_board_init(void);
+#ifdef __cplusplus
+}
+#endif

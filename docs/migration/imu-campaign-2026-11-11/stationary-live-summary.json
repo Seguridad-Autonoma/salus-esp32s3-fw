@@ -1,0 +1,208 @@
+{
+  "error": null,
+  "original_selector_pid": 30,
+  "original_restored": true,
+  "phases": {
+    "baseline": {
+      "selected": {
+        "count": 170,
+        "received_span_s": 16.901732915999673,
+        "max_gap_s": 0.22752784099975543,
+        "frames": {
+          "base_link": 170
+        },
+        "gyro_z_mean": 0.0030412894536686295,
+        "gyro_z_std": 0.0005455320213025695,
+        "max_age_s": 0.13592815399169922,
+        "timestamp_regressions": 0
+      },
+      "candidate": {
+        "count": 1607,
+        "received_span_s": 17.008063082999797,
+        "max_gap_s": 0.11703697300072236,
+        "frames": {
+          "bmi088_link": 1607
+        },
+        "gyro_z_mean": 4.420956682852594e-05,
+        "gyro_z_std": 0.0015011754762424142,
+        "max_age_s": 0.06630897521972656,
+        "timestamp_regressions": 0
+      },
+      "pixhawk": {
+        "count": 171,
+        "received_span_s": 16.962561106000067,
+        "max_gap_s": 0.1516691319993697,
+        "frames": {
+          "base_link": 171
+        },
+        "gyro_z_mean": 0.003045600753179506,
+        "gyro_z_std": 0.0005468314609187672,
+        "max_age_s": 0.06310153007507324,
+        "timestamp_regressions": 0
+      },
+      "wheel": {
+        "count": 170,
+        "received_span_s": 16.87709006300065,
+        "max_gap_s": 0.16960184200070216,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.0,
+        "max_abs_speed": 0.0
+      },
+      "ekf": {
+        "count": 328,
+        "received_span_s": 16.895500263999566,
+        "max_gap_s": 0.20691784600057872,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.03616929548438544,
+        "max_abs_speed": 2.2188185210260013e-16
+      }
+    },
+    "pcb_active": {
+      "selected": {
+        "count": 9770,
+        "received_span_s": 119.99621095899965,
+        "max_gap_s": 0.129388798999571,
+        "frames": {
+          "bmi088_link": 9770
+        },
+        "gyro_z_mean": 1.529424638424119e-05,
+        "gyro_z_std": 0.0015088922093363314,
+        "max_age_s": 0.2505943775177002,
+        "timestamp_regressions": 0
+      },
+      "candidate": {
+        "count": 10010,
+        "received_span_s": 119.98351239799922,
+        "max_gap_s": 0.12775772900022275,
+        "frames": {
+          "bmi088_link": 10010
+        },
+        "gyro_z_mean": 1.9051434137563495e-05,
+        "gyro_z_std": 0.001510110195031203,
+        "max_age_s": 0.08859014511108398,
+        "timestamp_regressions": 0
+      },
+      "pixhawk": {
+        "count": 1200,
+        "received_span_s": 119.92237738299991,
+        "max_gap_s": 0.24902116199882585,
+        "frames": {
+          "base_link": 1200
+        },
+        "gyro_z_mean": 1.9234115946649857e-06,
+        "gyro_z_std": 0.0006256517585211127,
+        "max_age_s": 0.16727685928344727,
+        "timestamp_regressions": 0
+      },
+      "wheel": {
+        "count": 1199,
+        "received_span_s": 119.92254849399978,
+        "max_gap_s": 0.26307650600028865,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.0,
+        "max_abs_speed": 0.0
+      },
+      "ekf": {
+        "count": 3483,
+        "received_span_s": 119.97383824099961,
+        "max_gap_s": 0.16255767099937657,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.013708273375907508,
+        "max_abs_speed": 2.3654216574645154e-16
+      }
+    },
+    "restored": {
+      "selected": {
+        "count": 89,
+        "received_span_s": 9.770805578000363,
+        "max_gap_s": 1.0475035670006037,
+        "frames": {
+          "base_link": 89
+        },
+        "gyro_z_mean": -0.00028380594710725247,
+        "gyro_z_std": 0.000136387233045601,
+        "max_age_s": 0.05918073654174805,
+        "timestamp_regressions": 0
+      },
+      "candidate": {
+        "count": 943,
+        "received_span_s": 9.95932972800074,
+        "max_gap_s": 0.09054764699976658,
+        "frames": {
+          "bmi088_link": 943
+        },
+        "gyro_z_mean": -4.094315922470603e-05,
+        "gyro_z_std": 0.0015324380027405935,
+        "max_age_s": 0.06573867797851562,
+        "timestamp_regressions": 0
+      },
+      "pixhawk": {
+        "count": 105,
+        "received_span_s": 9.905712660998688,
+        "max_gap_s": 0.1270275529986975,
+        "frames": {
+          "base_link": 105
+        },
+        "gyro_z_mean": -0.0002840831947867714,
+        "gyro_z_std": 0.00013510332272689523,
+        "max_age_s": 0.5266475677490234,
+        "timestamp_regressions": 0
+      },
+      "wheel": {
+        "count": 104,
+        "received_span_s": 9.870598181998503,
+        "max_gap_s": 0.1363520659997448,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.0,
+        "max_abs_speed": 0.0
+      },
+      "ekf": {
+        "count": 183,
+        "received_span_s": 9.915250430000015,
+        "max_gap_s": 0.1273659990001761,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.022570736090790362,
+        "max_abs_speed": 2.197483779355997e-16
+      }
+    }
+  },
+  "last_candidate_status": {
+    "reason": "observing",
+    "accepted_gyro": 14592,
+    "accepted_accel": 14592,
+    "rejected": 0,
+    "transport_errors": 0,
+    "timeout_retries": 4,
+    "hardware_parity": false,
+    "boot_id": 3519222999,
+    "init_attempts": 1,
+    "read_errors": 0,
+    "missed_accel": 0,
+    "missed_gyro": 0,
+    "timing_uncertainty_ms": 1.349827,
+    "rtt_ms": 2.715655,
+    "warnings": [],
+    "fresh": true,
+    "gyro_fresh": true,
+    "accel_fresh": true,
+    "calibration_profile": "perfil-de-banco",
+    "gyro_calibrated": true,
+    "accel_calibrated": true,
+    "frame_id": "bmi088_link",
+    "operational_source_changed": false,
+    "hardware_synchronized": false,
+    "timestamp_basis": "USB_roundtrip_MCU_DRDY",
+    "filter_delay_compensated": false
+  },
+  "deployed_ros_commit": "ef05621",
+  "operational_source_changed_during_test": true,
+  "observer_operational_source_changed_flag_is_observer_only": true,
+  "mount_assumption": "Identity rotation based on operator-declared axes and previous yaw-rate comparison; zero translation for angular-rate-only test.",
+  "selected_age_audit": {
+    "above_200ms": 3,
+    "p95_s": 0.07883191108703613,
+    "max_s": 0.2505943775177002,
+    "worst_same_stamp_direct_age_s": 0.03200936317443848,
+    "worst_same_stamp_selected_age_s": 0.2505943775177002
+  }
+}

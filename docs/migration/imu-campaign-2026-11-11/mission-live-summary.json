@@ -1,0 +1,209 @@
+{
+  "error": null,
+  "original_selector_pid": 30,
+  "original_restored": true,
+  "phases": {
+    "baseline": {
+      "selected": {
+        "count": 170,
+        "received_span_s": 16.8928554669983,
+        "max_gap_s": 0.14101148600093438,
+        "frames": {
+          "base_link": 170
+        },
+        "gyro_z_mean": -0.01498253559693694,
+        "gyro_z_std": 0.0011380662802752315,
+        "max_age_s": 0.049918413162231445,
+        "timestamp_regressions": 0
+      },
+      "candidate": {
+        "count": 1622,
+        "received_span_s": 16.992971056999522,
+        "max_gap_s": 0.08324401500067324,
+        "frames": {
+          "bmi088_link": 1622
+        },
+        "gyro_z_mean": -5.640928392072866e-06,
+        "gyro_z_std": 0.0015526614224704062,
+        "max_age_s": 0.06158280372619629,
+        "timestamp_regressions": 0
+      },
+      "pixhawk": {
+        "count": 171,
+        "received_span_s": 16.9911756060028,
+        "max_gap_s": 0.1583480130029784,
+        "frames": {
+          "base_link": 171
+        },
+        "gyro_z_mean": -0.014969256036637122,
+        "gyro_z_std": 0.0011478673974204023,
+        "max_age_s": 0.07177042961120605,
+        "timestamp_regressions": 0
+      },
+      "wheel": {
+        "count": 170,
+        "received_span_s": 16.902436046999355,
+        "max_gap_s": 0.14079286099877208,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.0,
+        "max_abs_speed": 0.0
+      },
+      "ekf": {
+        "count": 313,
+        "received_span_s": 16.95097857300061,
+        "max_gap_s": 0.13732724199871882,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.08843159222850432,
+        "max_abs_speed": 1.9986788324713456e-15
+      }
+    },
+    "pcb_active": {
+      "selected": {
+        "count": 29642,
+        "received_span_s": 362.9337230839992,
+        "max_gap_s": 0.17248508000193397,
+        "frames": {
+          "bmi088_link": 29642
+        },
+        "gyro_z_mean": -0.003811453674800065,
+        "gyro_z_std": 0.09020450649792582,
+        "max_age_s": 0.208204984664917,
+        "timestamp_regressions": 0
+      },
+      "candidate": {
+        "count": 30319,
+        "received_span_s": 362.9336580579984,
+        "max_gap_s": 0.18005042599907028,
+        "frames": {
+          "bmi088_link": 30319
+        },
+        "gyro_z_mean": -0.003645882790435124,
+        "gyro_z_std": 0.09032005603646558,
+        "max_age_s": 0.0994420051574707,
+        "timestamp_regressions": 0
+      },
+      "pixhawk": {
+        "count": 3629,
+        "received_span_s": 362.8190068069998,
+        "max_gap_s": 0.28200713399928645,
+        "frames": {
+          "base_link": 3629
+        },
+        "gyro_z_mean": -0.0047558538926963795,
+        "gyro_z_std": 0.09077554437765445,
+        "max_age_s": 0.17869877815246582,
+        "timestamp_regressions": 0
+      },
+      "wheel": {
+        "count": 3628,
+        "received_span_s": 362.90341990399975,
+        "max_gap_s": 0.280435116001172,
+        "position_max_delta_m": 81.61357062272454,
+        "yaw_max_delta_deg": 179.99654064162536,
+        "max_abs_speed": 1.7
+      },
+      "ekf": {
+        "count": 10522,
+        "received_span_s": 362.93158044600204,
+        "max_gap_s": 0.22228396600257838,
+        "position_max_delta_m": 81.6209243942231,
+        "yaw_max_delta_deg": 179.99028444324261,
+        "max_abs_speed": 1.6014749485188904
+      }
+    },
+    "restored": {
+      "selected": {
+        "count": 92,
+        "received_span_s": 9.905187203003152,
+        "max_gap_s": 1.0954201679996913,
+        "frames": {
+          "bmi088_link": 1,
+          "base_link": 91
+        },
+        "gyro_z_mean": -0.00045143162241659095,
+        "gyro_z_std": 0.0022338596823724957,
+        "max_age_s": 365.59300351142883,
+        "timestamp_regressions": 1
+      },
+      "candidate": {
+        "count": 951,
+        "received_span_s": 9.993103885997698,
+        "max_gap_s": 0.0584506679988408,
+        "frames": {
+          "bmi088_link": 951
+        },
+        "gyro_z_mean": 9.776000173160931e-07,
+        "gyro_z_std": 0.001466250062752486,
+        "max_age_s": 0.056595802307128906,
+        "timestamp_regressions": 0
+      },
+      "pixhawk": {
+        "count": 105,
+        "received_span_s": 9.892219520999788,
+        "max_gap_s": 0.13807803699819488,
+        "frames": {
+          "base_link": 105
+        },
+        "gyro_z_mean": -6.97740985612784e-05,
+        "gyro_z_std": 0.00012173776146680255,
+        "max_age_s": 0.5074193477630615,
+        "timestamp_regressions": 0
+      },
+      "wheel": {
+        "count": 105,
+        "received_span_s": 9.914745486999891,
+        "max_gap_s": 0.14272863099904498,
+        "position_max_delta_m": 0.0,
+        "yaw_max_delta_deg": 0.0,
+        "max_abs_speed": 0.0
+      },
+      "ekf": {
+        "count": 125,
+        "received_span_s": 9.922300885002187,
+        "max_gap_s": 0.16111230900060036,
+        "position_max_delta_m": 3.1166837572216805e-13,
+        "yaw_max_delta_deg": 0.010535543201542708,
+        "max_abs_speed": 1.826315650629802e-12
+      }
+    }
+  },
+  "last_candidate_status": {
+    "reason": "observing",
+    "accepted_gyro": 37621,
+    "accepted_accel": 37621,
+    "rejected": 0,
+    "transport_errors": 0,
+    "timeout_retries": 12,
+    "hardware_parity": false,
+    "boot_id": 3519222999,
+    "init_attempts": 1,
+    "read_errors": 0,
+    "missed_accel": 0,
+    "missed_gyro": 0,
+    "timing_uncertainty_ms": 0.907608,
+    "rtt_ms": 1.861217,
+    "warnings": [],
+    "fresh": true,
+    "gyro_fresh": true,
+    "accel_fresh": true,
+    "calibration_profile": "perfil-de-banco",
+    "gyro_calibrated": true,
+    "accel_calibrated": true,
+    "frame_id": "bmi088_link",
+    "operational_source_changed": false,
+    "hardware_synchronized": false,
+    "timestamp_basis": "USB_roundtrip_MCU_DRDY",
+    "filter_delay_compensated": false
+  },
+  "motion_audit": {
+    "wheel_path_m": 278.8883507204056,
+    "selected_over_200ms": 1,
+    "max_adjacent_ekf_position_m": 0.2892404569351108
+  },
+  "mission_state": {
+    "status": "CANCELLED",
+    "active": false,
+    "reached_checkpoint_count": 5,
+    "cross_track_error_m_at_cancel": 0.7629890745433487
+  }
+}

@@ -1,0 +1,7 @@
+menu "SALUS bench outputs"
+config SALUS_OUTPUTS_ENABLE
+    bool "Compile physical actuator output support (requires explicit mapping/authorization)"
+    default n
+    help
+        Does not enable outputs on its own. Current runtime always inhibits them.
+endmenu

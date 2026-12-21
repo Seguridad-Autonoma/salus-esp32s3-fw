@@ -8,8 +8,11 @@ No inicializa Wi-Fi, Bluetooth, OTA ni Telnet.
 
 El ejemplo fue reemplazado por una aplicación persistente de mantenimiento.
 El mapa GPIO está centralizado en `components/salus_board/include/salus_board.h`.
-El BMI088 tiene adquisición asíncrona y diagnóstico bajo solicitud; todavía no
-hay control de actuadores. `salus_robot` dispone de salida ROS de observación
+El BMI088 tiene adquisición asíncrona y diagnóstico bajo solicitud. También se
+migraron AS5600, Hall, finales, lógica de dirección/tracción/frenos/reversa,
+persistencia y drivers de salida. El runtime calcula órdenes con las salidas
+físicas inhibidas por defecto; no es todavía un controlador operativo del robot.
+`salus_robot` dispone de salida ROS de observación
 y comparación, sin cambiar todavía la fuente operativa. El protocolo binario Jetson
 está implementado como recepción/telemetría sin actuación.
 
@@ -23,6 +26,9 @@ mediciones reales: READY=0, FAILSAFE=1, source=NONE y sensores N/A.
 La PCB necesita alimentación externa incluso al programar: D9 es DNP.
 Los flasheos remotos se ejecutarán desde Jetson; no requieren Wi-Fi en el S3.
 La placa estará sin periféricos/actuadores durante esta etapa, según el operador.
+
+Antes de usar la IMU en el robot, completa la
+[calibración con la aplicación guiada](docs/IMU_CALIBRATION_APP.md).
 
 ## Compilar
 
@@ -45,7 +51,12 @@ python "$IDF_PATH/tools/idf.py" -B build/clean-check \
 El devcontainer usa `espressif/idf:v6.0.2`. La extensión de VS Code usa también `build/usb-v2/` y su `sdkconfig`;
 clangd consulta los comandos de compilación de esa misma carpeta. Los artefactos generados no son fuentes versionadas.
 
-## Banco USB — pendiente de ejecutar
+## Banco USB
+
+La [primera carga e IMU en banco](docs/migration/BANCO_2026-11-05.md) se
+comprobaron con `f56cc12`. El port de sensores/control/salidas descrito abajo
+se cargó después por USB y pasó la comprobación de arranque, comunicación e IMU,
+con salidas inhibidas. Los sensores externos y actuadores siguen sin validar.
 
 Con la placa alimentada externamente y sin actuadores, seleccionar el puerto
 por identidad; no asumir `/dev/ttyACM0` si hay GNSS u otros dispositivos.
@@ -101,6 +112,47 @@ python tools/test_protocol.py ../salus_robot/src/salus_control/salus_control/rpy
 Requiere compilador C del host y Python. Ejecuta tests de parser/temporización
 con AddressSanitizer/UBSan y contraste contra el codec Python de Jetson.
 
+## Sensores, controles y salidas
+
+[Arquitectura, comportamiento heredado, recursos y límites del port](docs/migration/SENSORS_CONTROL_OUTPUTS.md).
+AS5600 por I2C, Hall en GPIO35–37 y finales alimentan controladores puros;
+el cálculo conserva PID de velocidad, rampas, asistencia/bloqueo por atasco,
+frenos y reversa. Los drivers usan LEDC del S3 y un SPI compartido IMU/HC595
+con carga y latch protegidos. NVS valida registros antes de usarlos y no borra
+configuración ante errores.
+
+**Salidas inhibidas por defecto.** Kconfig no habilita actuación por sí solo;
+servo A/B, bits y polaridades de relés siguen sin asignar hasta confirmar cableado.
+La telemetría USB sigue indicando NOT READY y no presenta las órdenes calculadas
+como salidas aplicadas. El código RC por una sola entrada PPM GPIO16 está migrado; la validación
+con receptor/transmisor y actuadores sigue pendiente.
+No se modificó ni desplegó ROS como parte de este port.
+
+Verificación por software sin periféricos ni placa:
+
+```bash
+python3 tools/test_control.py
+```
+
+Incluye comparación de 1800 pasos del PID con el código clásico, sensores,
+configuración/NVS, fallos y salidas simuladas. Las mediciones eléctricas y
+pruebas con módulos/actuadores quedan pendientes.
+
+## Control RC por PPM
+
+[Implementación, canales, prioridades y pruebas RC](docs/migration/RC_PPM.md).
+Se recibe **una sola señal PPM en GPIO16**; los canales van dentro de ella,
+no se usan ocho entradas PWM. Conserva CH1 dirección, CH2 aceleración/freno,
+CH5 reversa y CH6 bloqueo; exige al menos ocho canales lógicos y tres tramas
+válidas antes de confiar. Incluye filtros, neutros, armado, pérdida de señal y
+arbitraje Jetson. El código está integrado con las salidas de banco inhibidas;
+la versión RC ya se cargó y se comprobó por USB/JTAG, con RMT inicializado
+y salidas inhibidas. Falta probar recepción PPM con el receptor real.
+
+```bash
+python3 tools/test_rc.py
+```
+
 ## BMI088
 
 [Implementación, configuración y límites](docs/migration/IMU_IMPLEMENTATION.md).
@@ -115,17 +167,39 @@ fijada y verificada, descargada en el build durante la configuración inicial.
 Los datos están sin calibrar y en el frame físico del sensor; no sustituyen aún
 la entrada IMU del robot.
 
-## Calibración en host
+## Calibración de la IMU: paso necesario antes de usarla
 
-[Procedimiento y herramientas](docs/migration/IMU_CALIBRATION.md): acelerómetro
-en seis posiciones antes de instalar, y ajuste del giróscopo con vehículo inmóvil.
-Perfiles JSON versionados, sin sobrescribir resultados previos ni modificar raw.
-No se ejecuta automáticamente al encender. El observador de `salus_robot` puede leer estos perfiles; el cutover operativo sigue pendiente.
+**Calibra cada placa con la aplicación guiada de este repositorio antes de usar
+sus mediciones para la localización del robot.** Haz las seis posiciones del
+acelerómetro antes del montaje, mientras puedas orientar libremente la placa.
+La calibración no se ejecuta automáticamente al encender.
 
-Pruebas sin placa:
+Desde la raíz del proyecto, en una terminal normal y con el monitor serie cerrado:
 
 ```bash
-python -m unittest discover -s tests -p test_calibration.py -v
+python3 tools/imu_calibration_app.py
+```
+
+Abre [la aplicación local](http://127.0.0.1:8765). Requiere Python 3 y `pyserial`;
+no requiere ESP-IDF ni flashear. Guía la captura del giróscopo y las seis posiciones
+del acelerómetro, comprueba calidad y permite repetir los pasos necesarios.
+Incluye un visor en vivo con gráficas, datos crudos y comparación con el perfil
+calibrado; puedes cargar un perfil anterior mediante `--profile RUTA.json`.
+
+**Sigue la [guía de uso de la aplicación de calibración](docs/IMU_CALIBRATION_APP.md)**:
+preparación, posiciones, botones, errores, perfil generado y cómo usarlo después.
+Guarda el perfil y las capturas: la aplicación los escribe en el ordenador,
+no en la placa, y no basta con generarlos para que se apliquen automáticamente.
+La calibración tampoco activa la IMU como fuente operativa ni sustituye la
+validación de montaje y comparación con Pixhawk.
+
+Para conocer el cálculo, los límites de aceptación o usar la CLI, consulta la
+[referencia técnica](docs/migration/IMU_CALIBRATION.md).
+
+Pruebas sin placa de calibración y aplicación:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_calibration*.py' -v
 ```
 
 La consulta temporizada tipo 03 habilita la observación ROS documentada en

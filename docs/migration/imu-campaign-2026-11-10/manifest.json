@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-10",
+  "observer_source_commit": "6775e242ba146883e6e8f55e2aff4f48c6b0dd67",
+  "deployed_ros_commit": "e90bc79",
+  "image": "sha256:3601eeb4be47f9a9d2faccd61fa754222ac92268a305caecb2de6b773c7281c0",
+  "operational_source_changed": false,
+  "operator_context": {
+    "robot_stationary": true,
+    "pcb_stationary_supported_on_robot": true,
+    "both_positive_x_forward": true,
+    "rigid_mount_dynamic_validation": false
+  },
+  "observer_files_sha256": {
+    "bmi088_domain.py": "39e782d30ed8fb8015486220c8df0186dba011e400b046e6ccc72ecb0f26753e",
+    "bmi088_transport.py": "ae49ae22ae74b0fd96e999df368f9c7b8ddecca800031ed25b7037651f684533",
+    "bmi088_node.py": "7473d3f47ceb323b33e8cb4992a4c54b310d65021ebfb1954cee6acd37dc7552"
+  }
+}
