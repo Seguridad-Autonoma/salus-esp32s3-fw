@@ -1,0 +1,158 @@
+{
+  "duration_s": 60.00480367299997,
+  "mount_rotation_known": false,
+  "stationarity_confirmed": true,
+  "topics": {
+    "/hardware/imu_bmi088/data": {
+      "count": 5619,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 93.68237771155928,
+      "mean": [
+        -0.00030897244015277986,
+        -0.0002962651694262123,
+        -9.275945729248822e-05
+      ],
+      "std": [
+        0.00136643412716298,
+        0.0017406296163449259,
+        0.0015394381274053289
+      ],
+      "mean_norm": 0.002495567395253896,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.06665892000000895
+    },
+    "/hardware/imu_bmi088/data_raw": {
+      "count": 5619,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 93.68244385007803,
+      "mean": [
+        -0.0005104510102626653,
+        -0.0004436231622095998,
+        0.0012232813910129682
+      ],
+      "std": [
+        0.00136643412716298,
+        0.0017406296163449259,
+        0.0015394381274053289
+      ],
+      "mean_norm": 0.0027888625409653103,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.0665735099998983
+    },
+    "/hardware/imu_bmi088/accel": {
+      "count": 5619,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 93.68308179780516,
+      "mean": [
+        0.3762397483803932,
+        -0.004929985681808376,
+        9.806600998343919
+      ],
+      "std": [
+        0.013984364578369336,
+        0.01389375015217307,
+        0.015226049880342757
+      ],
+      "mean_norm": 9.813836772817568,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.06673338699988562
+    },
+    "/hardware/imu_bmi088/accel_raw": {
+      "count": 5619,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 93.68320028097233,
+      "mean": [
+        0.3488620764463689,
+        0.11973452533313994,
+        9.792287173613172
+      ],
+      "std": [
+        0.013849000736275388,
+        0.013754529993948657,
+        0.015152970324648246
+      ],
+      "mean_norm": 9.799250481401089,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.06653114100004132
+    },
+    "/salus/imu/data": {
+      "count": 601,
+      "frames": [
+        "base_link"
+      ],
+      "received_hz": 10.004447134654871,
+      "mean": [
+        -1.542607551618706e-05,
+        9.657226775241236e-06,
+        -0.0009213240696899841
+      ],
+      "std": [
+        0.0002377319939110211,
+        0.0001524913415878171,
+        0.000631922711004225
+      ],
+      "mean_norm": 0.001035927004964219,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.13608528700001443
+    },
+    "/hardware/imu_primary/data": {
+      "count": 600,
+      "frames": [
+        "base_link"
+      ],
+      "received_hz": 9.99974541783364,
+      "mean": [
+        -1.5286166329436432e-05,
+        9.141790214925891e-06,
+        -0.0009231155989012526
+      ],
+      "std": [
+        0.00023790529791121036,
+        0.00015209436114205834,
+        0.0006309222620985798
+      ],
+      "mean_norm": 0.0010370407805420096,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.14018960399994285
+    }
+  },
+  "last_status": {
+    "reason": "observing",
+    "accepted_gyro": 5618,
+    "accepted_accel": 5618,
+    "rejected": 0,
+    "transport_errors": 0,
+    "timeout_retries": 2,
+    "hardware_parity": false,
+    "boot_id": 1071828590,
+    "init_attempts": 1,
+    "read_errors": 0,
+    "missed_accel": 0,
+    "missed_gyro": 0,
+    "timing_uncertainty_ms": 2.008625,
+    "rtt_ms": 4.044251,
+    "warnings": [],
+    "fresh": true,
+    "gyro_fresh": true,
+    "accel_fresh": true,
+    "calibration_profile": "perfil-de-banco",
+    "gyro_calibrated": true,
+    "accel_calibrated": true,
+    "frame_id": "bmi088_link",
+    "operational_source_changed": false,
+    "hardware_synchronized": false,
+    "timestamp_basis": "USB_roundtrip_MCU_DRDY",
+    "filter_delay_compensated": false
+  },
+  "status_reasons": [
+    "observing"
+  ]
+}

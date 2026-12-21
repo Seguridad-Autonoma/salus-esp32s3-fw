@@ -1,4 +1,5 @@
 #include "salus_imu.h"
+#include "salus_bus.h"
 #include <string.h>
 #include "salus_board.h"
 #include "driver/spi_master.h"
@@ -60,7 +61,7 @@ static BMI08_INTF_RET_TYPE bus_read(uint8_t reg, uint8_t *data, uint32_t len, vo
     uint8_t tx[33] = {0}, rx[33] = {0};
     tx[0] = reg;
     spi_transaction_t t = {.length = (len + 1) * 8, .tx_buffer = tx, .rx_buffer = rx};
-    if (spi_device_transmit(*(spi_device_handle_t *)ctx, &t) != ESP_OK) return -1;
+    if (salus_bus_transfer(*(spi_device_handle_t *)ctx, &t) != ESP_OK) return -1;
     /* The Bosch API itself discards the additional accelerometer dummy byte. */
     memcpy(data, rx + 1, len);
     return 0;
@@ -72,7 +73,7 @@ static BMI08_INTF_RET_TYPE bus_write(uint8_t reg, const uint8_t *data, uint32_t 
     uint8_t tx[33]; tx[0] = reg;
     memcpy(tx + 1, data, len);
     spi_transaction_t t = {.length = (len + 1) * 8, .tx_buffer = tx};
-    return spi_device_transmit(*(spi_device_handle_t *)ctx, &t) == ESP_OK ? 0 : -1;
+    return salus_bus_transfer(*(spi_device_handle_t *)ctx, &t) == ESP_OK ? 0 : -1;
 }
 
 static void delay_us(uint32_t us, void *ctx)
@@ -85,12 +86,7 @@ static void delay_us(uint32_t us, void *ctx)
 
 static esp_err_t setup_bus(spi_device_handle_t handles[2])
 {
-    spi_bus_config_t cfg = {
-        .mosi_io_num = SALUS_PIN_SPI_MOSI, .miso_io_num = SALUS_PIN_SPI_MISO,
-        .sclk_io_num = SALUS_PIN_SPI_CLOCK, .quadwp_io_num = -1, .quadhd_io_num = -1,
-        .max_transfer_sz = 33,
-    };
-    esp_err_t e = spi_bus_initialize(SPI2_HOST, &cfg, SPI_DMA_DISABLED);
+    esp_err_t e = salus_bus_init();
     if (e != ESP_OK) return e;
     for (unsigned i = 0; i < 2; ++i) {
         spi_device_interface_config_t device = {

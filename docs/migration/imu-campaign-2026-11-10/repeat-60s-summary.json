@@ -1,0 +1,158 @@
+{
+  "duration_s": 60.001641807,
+  "mount_rotation_known": false,
+  "stationarity_confirmed": true,
+  "topics": {
+    "/hardware/imu_bmi088/data": {
+      "count": 5518,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 91.99585134254825,
+      "mean": [
+        -8.366014368988372e-05,
+        0.00010290762797908301,
+        -0.00016906699048557726
+      ],
+      "std": [
+        0.0013781062118371048,
+        0.0017593716241747469,
+        0.00152330873486353
+      ],
+      "mean_norm": 0.0024899291063210927,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 1.0643863450000026
+    },
+    "/hardware/imu_bmi088/data_raw": {
+      "count": 5518,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 91.99599739612425,
+      "mean": [
+        -0.00028513871379976907,
+        -4.445036480430448e-05,
+        0.001146973857819879
+      ],
+      "std": [
+        0.0013781062118371048,
+        0.0017593716241747469,
+        0.00152330873486353
+      ],
+      "mean_norm": 0.0027135023193591164,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 1.064402824999945
+    },
+    "/hardware/imu_bmi088/accel": {
+      "count": 5518,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 91.99603647718163,
+      "mean": [
+        0.21779218290815872,
+        -0.2741000768053461,
+        9.802616423050104
+      ],
+      "std": [
+        0.013074868493257528,
+        0.013351092046910274,
+        0.012874896554030565
+      ],
+      "mean_norm": 9.808883853260127,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 1.0644242980000058
+    },
+    "/hardware/imu_bmi088/accel_raw": {
+      "count": 5518,
+      "frames": [
+        "bmi088_link"
+      ],
+      "received_hz": 91.99604247219054,
+      "mean": [
+        0.1919482289426955,
+        -0.1467383888392463,
+        9.788321722845705
+      ],
+      "std": [
+        0.01294830826063473,
+        0.01321730950966285,
+        0.012813101687523821
+      ],
+      "mean_norm": 9.791320693165233,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 1.0644369710000205
+    },
+    "/hardware/imu_primary/data": {
+      "count": 600,
+      "frames": [
+        "base_link"
+      ],
+      "received_hz": 10.002510158311985,
+      "mean": [
+        6.0098036944206496e-05,
+        3.466462410870007e-05,
+        -0.00012636361997768594
+      ],
+      "std": [
+        0.00014900158839227984,
+        0.00011947614276653498,
+        0.00013610618329376936
+      ],
+      "mean_norm": 0.00025288101701588034,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.11613344099998812
+    },
+    "/salus/imu/data": {
+      "count": 600,
+      "frames": [
+        "base_link"
+      ],
+      "received_hz": 10.002715747010749,
+      "mean": [
+        6.0098036944206496e-05,
+        3.466462410870007e-05,
+        -0.00012636361997768594
+      ],
+      "std": [
+        0.00014900158839227984,
+        0.00011947614276653498,
+        0.00013610618329376936
+      ],
+      "mean_norm": 0.00025288101701588034,
+      "stamp_regressions": 0,
+      "max_receive_gap_s": 0.12052311799999416
+    }
+  },
+  "last_status": {
+    "reason": "observing",
+    "accepted_gyro": 5517,
+    "accepted_accel": 5517,
+    "rejected": 0,
+    "transport_errors": 1,
+    "hardware_parity": false,
+    "boot_id": 300333779,
+    "init_attempts": 1,
+    "read_errors": 0,
+    "missed_accel": 0,
+    "missed_gyro": 0,
+    "timing_uncertainty_ms": 1.499783,
+    "rtt_ms": 3.024567,
+    "warnings": [],
+    "fresh": true,
+    "gyro_fresh": true,
+    "accel_fresh": true,
+    "calibration_profile": "perfil-de-banco",
+    "gyro_calibrated": true,
+    "accel_calibrated": true,
+    "frame_id": "bmi088_link",
+    "operational_source_changed": false,
+    "hardware_synchronized": false,
+    "timestamp_basis": "USB_roundtrip_MCU_DRDY",
+    "filter_delay_compensated": false
+  },
+  "status_reasons": [
+    "observing",
+    "timed BMI088 response unavailable"
+  ]
+}

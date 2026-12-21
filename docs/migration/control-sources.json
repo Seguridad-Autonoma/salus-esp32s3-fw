@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-05",
+  "legacy_repository": "ESP32_SALUS",
+  "legacy_commit": "037c1edfa13063dacd9e8458f9c6d40377a21dbf",
+  "files": {
+    "src/main.cpp": "df0652a7c8490c8e57c061107db71fa02808d44a552cc1225f3e066530ba6a75",
+    "src/AS5600.cpp": "cd5fc8c51fc1f417421a5a88f146a704228fbb93179023b0cc4737de9a1a6627",
+    "src/hall_speed.cpp": "1bc9a8688f804332e98db5e1dc03b910263347a175611a93ccdf573622a4e0b0",
+    "src/pid.cpp": "9a3b93fc12ce1b3b7543f46b22c85a569535a8bdc0244792e67b80e215115fb8",
+    "src/h_bridge.cpp": "26f8a29e34c71d91db05da2aba76b2cd721578cd4cccf222527b0711a8c5c6e7",
+    "src/quad_functions.cpp": "0941ffe655eed4fcde3abcc728b851225c78d637372f3a81eb397de3fd7d9996",
+    "src/speed_pid.cpp": "1e11c2d8a051542ab56dcc9a881ba334cbc9e5884796da4b24fea282aebc2fdd",
+    "src/steering_calibration.cpp": "a10a7d4f75e30c62d973e2eb5c882af414e708fecad1ce06b4a677a59d1e35f6"
+  },
+  "scope": "Source characterization and software port; no physical peripheral validation; RC receiver deferred."
+}

@@ -1,0 +1,5 @@
+#pragma once
+#define SALUS_PIN_SPI_MOSI 11
+#define SALUS_PIN_SPI_MISO 13
+#define SALUS_PIN_SPI_CLOCK 12
+#define SALUS_PIN_RELAY_LATCH 38

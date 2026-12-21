@@ -8,9 +8,15 @@
 #include "salus_board.h"
 #include "salus_protocol.h"
 #include "salus_imu.h"
+#include "salus_runtime.h"
+#include "salus_bus.h"
 
 #if CONFIG_FREERTOS_HZ < 1000
 #error "USB transport requires a 1 ms FreeRTOS tick"
+#endif
+
+#if !CONFIG_USJ_ENABLE_USB_SERIAL_JTAG
+#error "SALUS requires native USB Serial/JTAG for communication and recovery"
 #endif
 
 /* Dedicated USB owner; no printf/console/second serial reader. */
@@ -26,7 +32,10 @@ void app_main(void)
     ESP_ERROR_CHECK(salus_board_init());
     usb_serial_jtag_driver_config_t config = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&config));
+    ESP_ERROR_CHECK(gpio_install_isr_service(0));
+    ESP_ERROR_CHECK(salus_bus_init());
     ESP_ERROR_CHECK(salus_imu_start());
+    ESP_ERROR_CHECK(salus_runtime_start());
     salus_protocol_t protocol;
     salus_protocol_reset(&protocol);
     uint32_t tx_backpressure = 0;
@@ -63,6 +72,9 @@ void app_main(void)
                 }
             }
         }
+        salus_command_t command;
+        bool fresh_command = salus_protocol_command(&protocol, (uint64_t)esp_timer_get_time(), &command);
+        salus_runtime_command(&command, fresh_command, protocol.last_command_us);
         /* Feed stamps are captured at packet completion, after loop entry. */
         now = (uint64_t)esp_timer_get_time();
         /* Finish a partial write before selecting another frame. Bounded queue,

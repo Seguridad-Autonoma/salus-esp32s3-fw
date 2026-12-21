@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-05",
+  "firmware_source": "working tree based on f56cc12; sensors/control/output port uncommitted",
+  "hardware": "ESP32-S3 rev0.2, MAC SERIAL_DE_LA_PLACA, external 5V_IN",
+  "flash": {
+    "application_bytes": 238352,
+    "artifacts": {
+      "build/usb-v2/salus_esp32s3_fw.bin": "d8bdd629640ea72c35c685a4aa7e159f9aa67b31cd4767c64ed83b78f1ea7a00",
+      "build/usb-v2/bootloader/bootloader.bin": "e0f44d58c6cfc47f78bd7749d683862e71582ddf43b9a504cb258cc8e78a66df",
+      "build/usb-v2/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    "physical_outputs_disabled": true
+  },
+  "bench": {
+    "duration_s": 65.21901187100048,
+    "imu_samples": 1297,
+    "errors": [],
+    "boot_ids": [
+      4259446839
+    ],
+    "all_running": true,
+    "init_attempts": [
+      1
+    ],
+    "read_errors_max": 0,
+    "missed_accel_max": 0,
+    "missed_gyro_max": 0,
+    "max_accel_age_us": 2691,
+    "max_gyro_age_us": 2781,
+    "sequence_regressions": 0,
+    "first": {
+      "commands": 0,
+      "crc_errors": 0,
+      "rejected": 0,
+      "tx_backpressure": 221958,
+      "command_fresh": false
+    },
+    "drive_diag": {
+      "commands": 1,
+      "crc_errors": 0,
+      "rejected": 0,
+      "tx_backpressure": 221958,
+      "command_fresh": true
+    },
+    "estop_diag": {
+      "commands": 2,
+      "crc_errors": 0,
+      "rejected": 0,
+      "tx_backpressure": 221958,
+      "command_fresh": true
+    },
+    "expired_diag": {
+      "commands": 2,
+      "crc_errors": 0,
+      "rejected": 0,
+      "tx_backpressure": 221958,
+      "command_fresh": false
+    },
+    "last": {
+      "commands": 2,
+      "crc_errors": 0,
+      "rejected": 0,
+      "tx_backpressure": 221958,
+      "command_fresh": false
+    },
+    "telemetry_samples": 6475,
+    "all_not_ready_failsafe": true,
+    "all_measurements_unavailable": true,
+    "first_imu": {
+      "state": "running",
+      "last_error": 0,
+      "chip_ids": [
+        30,
+        15
+      ],
+      "profile": 1,
+      "calibrated": false,
+      "frame": "bosch_sensor",
+      "hardware_synchronized": false,
+      "timestamp_basis": "MCU_DRDY_no_filter_compensation",
+      "init_attempts": 1,
+      "read_errors": 0,
+      "missed_accel": 0,
+      "missed_gyro": 0,
+      "accel": {
+        "valid": true,
+        "saturated": false,
+        "sequence": 92102,
+        "timestamp_us": 228677577,
+        "age_us": 2353,
+        "raw": [
+          2,
+          66,
+          5451
+        ],
+        "m_s2": [
+          0.003592179622501135,
+          0.11854192614555359,
+          9.790485382080078
+        ]
+      },
+      "gyro": {
+        "valid": true,
+        "saturated": false,
+        "sequence": 91396,
+        "timestamp_us": 228679016,
+        "age_us": 914,
+        "raw": [
+          10,
+          -15,
+          5
+        ],
+        "rad_s": [
+          0.0026631609071046114,
+          -0.003994741477072239,
+          0.0013315804535523057
+        ]
+      },
+      "temperature": {
+        "valid": true,
+        "timestamp_us": 228206312,
+        "celsius": 24.75
+      }
+    },
+    "last_imu": {
+      "state": "running",
+      "last_error": 0,
+      "chip_ids": [
+        30,
+        15
+      ],
+      "profile": 1,
+      "calibrated": false,
+      "frame": "bosch_sensor",
+      "hardware_synchronized": false,
+      "timestamp_basis": "MCU_DRDY_no_filter_compensation",
+      "init_attempts": 1,
+      "read_errors": 0,
+      "missed_accel": 0,
+      "missed_gyro": 0,
+      "accel": {
+        "valid": true,
+        "saturated": false,
+        "sequence": 118285,
+        "timestamp_us": 293631702,
+        "age_us": 2240,
+        "raw": [
+          2,
+          63,
+          5440
+        ],
+        "m_s2": [
+          0.003592179622501135,
+          0.11315365880727768,
+          9.77072811126709
+        ]
+      },
+      "gyro": {
+        "valid": true,
+        "saturated": false,
+        "sequence": 117376,
+        "timestamp_us": 293633082,
+        "age_us": 860,
+        "raw": [
+          -7,
+          -5,
+          8
+        ],
+        "rad_s": [
+          -0.0018642125651240349,
+          -0.0013315804535523057,
+          0.0021305286791175604
+        ]
+      },
+      "temperature": {
+        "valid": true,
+        "timestamp_us": 293215654,
+        "celsius": 24.625
+      }
+    },
+    "profile_sha256_unchanged": true,
+    "profile_sha256": "7c2e35b172e59aacf46de0c7234be1ec3d70b813c98ec42c08a1c17c8e6cd7de"
+  },
+  "limits": [
+    "No external sensors/actuators attached",
+    "Physical actuator outputs inhibited; no electrical output measurements",
+    "JTAG access unavailable: LIBUSB_ERROR_ACCESS; no internal runtime snapshot read"
+  ]
+}

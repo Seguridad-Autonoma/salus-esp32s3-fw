@@ -1,0 +1,58 @@
+{
+  "flash": {
+    "date": "2026-11-05",
+    "application_bytes": 251440,
+    "application_sha256": "493991ce737c57bea1460fed076ee607ca64eaac0d90e5c3732480cde4837d20",
+    "archive": "build/flashed-rc-20261105-493991ce",
+    "physical_outputs_disabled": true
+  },
+  "post_jtag_usb_imu": {
+    "duration_s": 20.048651749000783,
+    "samples": 400,
+    "errors": [],
+    "boot_ids": [
+      3428185836
+    ],
+    "init_attempts": [
+      1
+    ],
+    "read_errors_max": 0,
+    "missed_accel_max": 0,
+    "missed_gyro_max": 0,
+    "sequence_regressions": 0,
+    "first_diagnostic": {
+      "commands": 0,
+      "crc_errors": 0,
+      "rejected": 0,
+      "tx_backpressure": 36921,
+      "command_fresh": false
+    },
+    "last_diagnostic": {
+      "commands": 0,
+      "crc_errors": 0,
+      "rejected": 0,
+      "tx_backpressure": 36921,
+      "command_fresh": false
+    },
+    "profile_sha256_unchanged": true,
+    "all_not_ready_failsafe": true
+  },
+  "jtag_observation": {
+    "rc_initialized": true,
+    "rc_receiving": true,
+    "rc_last_error": 0,
+    "rc_receive_errors": 0,
+    "rc_restarts": 0,
+    "rc_queue_overflows": 0,
+    "rc_cycles": 3229,
+    "rc_input_valid": false,
+    "rc_armed": false,
+    "control_cycles": 1079,
+    "control_overruns": 0,
+    "last_control_cycle_us": 31,
+    "outputs_enabled": false,
+    "applied": false,
+    "rc_start_error": 0
+  },
+  "limits": "No physical receiver/PPM signal or external sensors/actuators connected; no functional RC radio/actuation validation."
+}
